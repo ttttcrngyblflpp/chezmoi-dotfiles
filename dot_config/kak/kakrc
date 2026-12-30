@@ -86,6 +86,11 @@ map global grep p ': grep-previous-match<ret>' -docstring 'grep-previous-match'
 map global grep . ': lsp-next-location *goto*<ret>' -docstring 'lsp-next-location *goto*'
 map global grep , ': lsp-previous-location *goto*<ret>' -docstring 'lsp-previous-location *goto*'
 
+declare-user-mode comm
+map global user c ': enter-user-mode comm<ret>' -docstring 'comment'
+map global comm d '|fmt -p/// -w80<ret>' -docstring 'wrap //'
+map global comm s '|fmt -p// -w80<ret>' -docstring 'wrap ///'
+
 # Note the argument to eval must be a string, which is single-quoted. Inside which the filename
 # argument may contain spaces, so it is double-quoted, but the " needs to be doubled due to
 # inside a "-string.

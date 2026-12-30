@@ -279,15 +279,22 @@ args = ["stdio"]
 
 [language.rust]
 filetypes = ["rust"]
-roots = ["Cargo.toml"]
+roots = ["rust-project.json", "Cargo.toml"]
 command = "sh"
 args = [
     "-c",
     """
+        dir="$PWD"
+        while [ "$dir" != "/" ]; do
+            if [ -x "$dir/prebuilt/third_party/rust-analyzer/rust-analyzer" ]; then
+                exec "$dir/prebuilt/third_party/rust-analyzer/rust-analyzer"
+            fi
+            dir=$(dirname "$dir")
+        done
         if path=$(rustup which rust-analyzer 2>/dev/null); then
-            "$path"
+            exec "$path"
         else
-            rust-analyzer
+            exec rust-analyzer
         fi
     """,
 ]
